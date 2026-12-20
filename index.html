@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyer Studio — an open agentic website for small shops</title>
+<meta name="description" content="Describe your small shop in plain words. An agent drafts your flyer, quotes printing, and hands the job to a partner print shop agent.">
+<link rel="stylesheet" href="styles.css">
+<link rel="agent-manifest" href="agent-manifest.json"></head>
+<body>
+<header><h1>🖨️ Flyer Studio</h1>
+<p>An <strong>open agentic website</strong>: a real small-business service — flyer design for neighborhood shops —
+that any visitor's agent can discover, run in the browser, and call. Built for the Open Agentic Web Challenge.</p></header>
+<main>
+<section class="preview"><h2>Live flyer preview</h2><div id="flyer"></div><div id="quote"></div></section>
+<section class="assistant"><h2>Ask Flyer Studio</h2>
+<div id="chat" aria-live="polite"></div>
+<div class="samples">
+<button data-sample="I run a noodle shop opening next Friday. Make a flyer: first bowl half price.">🍜 Noodle shop opening</button>
+<button data-sample="Make the headline bigger and switch to a fresh green palette.">🎨 Revise design</button>
+<button data-sample="How much for 500 copies, A5, double-sided?">💵 Print quote</button>
+<button data-sample="Send it to the print shop for 500 copies.">🖨️ Print handoff</button>
+</div>
+<div class="row"><input id="input" data-agent-check="input" placeholder="Describe your shop and your offer…" aria-label="Message">
+<button id="send" data-agent-check="send">Send</button></div>
+<details><summary>⚙ AI model settings (bring your own key)</summary>
+<p>No key? Demo mode runs the full flow with built-in rules. With a key, the agent
+network in <code>flyer_studio.network.json</code> runs in your browser on your own
+LLM account (e.g. Mozilla Otari or OpenRouter) — the site host pays nothing.
+Your key stays in this tab and is sent only to the provider you choose.</p>
+<label>Provider base URL <input id="baseUrl" value="https://api.otari.ai/api/v1"></label>
+<label>Model <input id="model" value="alibaba/qwen3.8-flash"></label>
+<label>API key <input id="apiKey" type="password" data-agent-check="key" placeholder="paste your key (never stored)"></label>
+</details></section>
+</main>
+<footer><p>Agent site files: <a href="agent-manifest.json">agent-manifest.json</a> ·
+<a href="flyer_studio.network.json">flyer_studio.network.json</a> ·
+<a href="print-partner/agent-manifest.json">partner print shop</a> ·
+<a href="checker.html">conformance checker tool</a> (free for other entrants).
+Demo orders only — no payment is taken and nothing is really printed.</p></footer>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Website Conformance Checker — free community tool</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><h1>✅ Agentic Website Conformance Checker</h1>
+<p>A free tool for Open Agentic Web entrants: paste an agentic website URL and
+check it publishes the manifest, network definition, discovery files and bridge
+the MVP profile requires. Cross-origin checks need CORS on the target's public
+files, exactly as the spec requires. <a href="index.html">← Back to Flyer Studio</a></p></header>
+<main style="grid-template-columns:1fr"><section>
+<div class="row"><input id="url" placeholder="https://your-site.example/ (empty = check this site)">
+<button id="check">Check</button></div>
+<div id="out" style="margin-top:1rem;line-height:1.7"></div>
+</section></main>
+<script type="module" src="checker.js"></script></body></html>

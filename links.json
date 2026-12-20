@@ -1,0 +1,1 @@
+{"imports":[{"alias":"print_shop","label":"Neighborhood Print Shop","note":"Bundled partner network for the demo handoff. Replace with the partner's public URL when hosted separately; add its origin to allowed_peers in agent-manifest.json.","url":"./print-partner/print_shop"}]}

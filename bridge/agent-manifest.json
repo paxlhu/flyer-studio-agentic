@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "flyer_studio"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

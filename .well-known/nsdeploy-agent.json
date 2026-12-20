@@ -1,0 +1,7 @@
+{
+  "available": false,
+  "front_man": "flyer_studio_assistant",
+  "network": "flyer_studio",
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}
