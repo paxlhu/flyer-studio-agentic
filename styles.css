@@ -1,19 +1,60 @@
 *{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#faf6ef;color:#26201a}
 header{padding:2rem 1.2rem .5rem;max-width:1100px;margin:auto}h1{margin:.2rem 0;color:#b23a1d}
-main{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:1100px;margin:auto;padding:1rem 1.2rem}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:1100px;margin:auto;padding:1rem 1.2rem;align-items:start}
 @media(max-width:800px){main{grid-template-columns:1fr}}
 section{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:1rem}
-#flyer{aspect-ratio:1/1.414;border-radius:8px;box-shadow:0 6px 24px #0002;display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem;text-align:center;overflow:hidden}
-#flyer .band{height:14px;border-radius:7px}#flyer .shop{font-size:1.5rem;font-weight:800;letter-spacing:.02em}
-#flyer .headline{font-weight:900;line-height:1.15}#flyer .subline{font-size:1.05rem;opacity:.85}
-#flyer .details{font-size:.95rem;opacity:.75}#flyer .empty{margin:auto;opacity:.6;line-height:1.6}
+h3{margin:.2rem 0 .6rem}.hint{font-size:.85rem;color:#8a7a5f;line-height:1.5}
+/* live flyer preview + templates */
+#flyer{aspect-ratio:1/1.414;border-radius:8px;box-shadow:0 6px 24px #0002;overflow:hidden;background:#fffdf8;display:flex}
+#flyer .empty{margin:auto;opacity:.6;line-height:1.6;text-align:center;padding:1rem}
+.flyer-inner{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem;text-align:center;overflow:hidden}
+.flyer-inner .band{height:14px;border-radius:7px;flex:none}
+.flyer-inner .rule{height:2px;border-radius:1px;flex:none;margin:0 18%}
+.flyer-inner .badge{align-self:center;font-weight:900;letter-spacing:.25em;padding:.35rem 1.1rem .35rem 1.35rem;border-radius:999px;transform:rotate(-3deg)}
+.flyer-inner .confetti{letter-spacing:.5em;font-size:.9rem}
+.flyer-inner .shop{font-size:1.5rem;font-weight:800;letter-spacing:.02em}
+.flyer-inner .headline{font-weight:900;line-height:1.15}
+.flyer-inner .subline{font-size:1.05rem;opacity:.85}
+.flyer-inner .details{font-size:.95rem;opacity:.75}
+.tpl-bold_sale .headline{text-transform:uppercase}
+.tpl-minimal{justify-content:center;gap:1.1rem}
+.tpl-minimal .shop{font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:1.05rem}
+.tpl-minimal .headline{font-weight:700}
+.tpl-festival .headline{transform:rotate(-1.5deg)}
+/* design studio */
+.design-panel,.quote-panel,.compare-panel{margin-top:1rem;border-top:1px solid #eadfce;padding-top:.8rem}
+.ctl{display:flex;align-items:center;gap:.6rem;margin:.45rem 0}.ctl>span{width:6.5rem;flex:none;font-size:.9rem;color:#6b5d49}
+.ctl input[type=range]{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.85rem;padding:.35rem .7rem}
+.chip.on{background:#b23a1d;color:#fff;border-color:#b23a1d}
+.swatch{width:.8rem;height:.8rem;border-radius:50%;display:inline-block;border:1px solid #0003}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.6rem}
+@media(max-width:520px){.fields{grid-template-columns:1fr}}
+.fields label,.qrow label{font-size:.85rem;color:#6b5d49;display:block}
+.fields input{width:100%;padding:.5rem;border:1px solid #d8c9ae;border-radius:8px;margin-top:.2rem}
+/* quote breakdown */
+.qrow{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end}
+.qrow input[type=number]{width:6rem}.qrow input,.qrow select{padding:.45rem;border:1px solid #d8c9ae;border-radius:8px;margin-top:.2rem}
+.qrow .check{display:flex;align-items:center;gap:.3rem;padding-bottom:.5rem}
 #quote{margin-top:.8rem;background:#fff8ec;border:1px dashed #d9b36a;border-radius:8px;padding:.6rem .8rem;line-height:1.5}
+table.breakdown{width:100%;border-collapse:collapse;margin:.4rem 0}
+table.breakdown td{padding:.3rem 0;border-bottom:1px dotted #d9b36a}
+table.breakdown td.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.breakdown tr.total td{font-weight:800;border-bottom:none;border-top:2px solid #d9b36a}
+/* revision compare */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.compare-grid figure{margin:0}.compare-grid figcaption{font-size:.82rem;color:#6b5d49;margin-top:.4rem;line-height:1.5}
+.mini{aspect-ratio:1/1.414;border-radius:6px;box-shadow:0 3px 12px #0002;overflow:hidden;display:flex}
+.mini .flyer-inner{padding:.7rem}.mini .shop{font-size:.85rem}.mini .subline{font-size:.7rem}.mini .details{font-size:.65rem}
+.mini .band{height:8px}.mini .badge{font-size:.6rem;padding:.2rem .6rem}
+/* chat */
 #chat{height:320px;overflow:auto;display:flex;flex-direction:column;gap:.5rem;padding:.4rem}
 .msg{max-width:88%;padding:.55rem .8rem;border-radius:14px;line-height:1.45;white-space:pre-wrap}
 .msg.user{align-self:flex-end;background:#b23a1d;color:#fff}.msg.agent{align-self:flex-start;background:#f1e9dc}
 .msg.tool{align-self:flex-start;background:none;color:#8a7a5f;font-size:.8rem;padding:.1rem .4rem}
 .samples{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.samples button{cursor:pointer}
-button{background:#fff;border:1px solid #d8c9ae;border-radius:999px;padding:.45rem .8rem}
+button{background:#fff;border:1px solid #d8c9ae;border-radius:999px;padding:.45rem .8rem;cursor:pointer}
 #send{background:#b23a1d;color:#fff;border:none;padding:.55rem 1.2rem;cursor:pointer}
 .row{display:flex;gap:.5rem}.row input{flex:1;padding:.6rem;border:1px solid #d8c9ae;border-radius:999px}
 details{margin-top:.8rem;font-size:.9rem}details label{display:block;margin:.4rem 0}

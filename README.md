@@ -8,7 +8,7 @@ hands the job to the partner Neighborhood Print Shop agent network.
 A free conformance checker for other entrants is bundled as a community tool.
 
 ## What's here
-- `index.html` / `styles.css` / `app.js` — page, live preview, chat UI, BYOK settings.
+- `index.html` / `styles.css` / `app.js` — page, live preview, design studio (4 templates, 6 palettes, 4 fonts, headline-size slider, live text editing), itemized quote breakdown, before/after revision compare with restore, chat UI, BYOK settings. Design controls and agent actions share one state.
 - `agent-manifest.json` — public index of the agent network (spec-required).
 - `flyer_studio.network.json` — resolved, data-only network definition (JSON form of HOCON).
 - `flyer_studio.hocon` — authoring source, kept in sync with the JSON.
@@ -72,17 +72,24 @@ headers (Netlify/Cloudflare Pages with a `_headers` file:
 1. ~~User: claim free Mozilla Otari credits~~ voucher fully redeemed
    (2026-12-20); Otari is optional — submit without the Otari email field,
    demo mode + BYOK cover judging.
-2. Deploy to a public HTTPS URL — BLOCKED 2026-12-20: GitHub connector
-   (account paxlhu) cannot create repositories (403, integration limit) and
-   has no Pages-enable tool. User must create a public empty repo
-   `flyer-studio-agentic`, grant the Muse GitHub App access to it, and
-   enable Settings → Pages → deploy from branch `main` / root. Then Noor
-   pushes this folder, verifies the live URL + CORS, and re-runs checks.
-3. ~~Official conformance check~~ file checks all PASS 2026-12-20; still
-   re-run the full check incl. page check on the deployed HTTPS URL
-   (Chrome unavailable in the build environment, see above).
-4. Screenshots (≥1) of the live site.
-5. English submission text (Noor drafts).
-6. <2 min YouTube video narrated by the entrant personally (Noor writes the
-   simple English script; user records and uploads).
+2. ~~Deploy~~ LIVE 2026-12-20: https://paxlhu.github.io/flyer-studio-agentic/
+   (repo paxlhu/flyer-studio-agentic, Pages main/root, HTTPS). Verified
+   2026-12-20: homepage, agent-manifest.json, flyer_studio.network.json,
+   agent-mcp.json, links.json, bridge/action-bridge.html,
+   bridge/agent-manifest.json, checker.html, print-partner manifest and
+   runtime/runtime.js all 200 with `Access-Control-Allow-Origin: *`.
+   `.well-known/nsdeploy.json` and `.well-known/nsdeploy-agent.json`
+   initially 404'd (Jekyll ignores dot-directories); fixed 2026-12-20
+   by pushing `.nojekyll` to repo root (commit a75bc2d). Re-verified
+   after Pages redeploy: both URLs 200, `Content-Type:
+   application/json`, `Access-Control-Allow-Origin: *`.
+3. Official conformance check: file checks all PASS 2026-12-20 (local).
+   Full check incl. page check P1–P6 against live URL NOT yet run:
+   no Chrome in build environment, and freshly cloned official scripts
+   hit an execution-risk block 2026-12-20. Re-run from a machine with
+   Chrome (`.nojekyll` fix landed 2026-12-20).
+4. Screenshots (≥1) of the live site — checklist in SUBMISSION-DRAFT.md.
+5. ~~English submission text~~ draft in SUBMISSION-DRAFT.md (2026-12-20).
+6. <2 min YouTube video narrated by the entrant personally — script in
+   VIDEO-SCRIPT.md (short simple English + Chinese); user records/uploads.
 7. Fill the Devpost submission form; user confirms before submitting.
