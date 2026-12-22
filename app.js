@@ -4,7 +4,7 @@ import { loadSite, AgentRuntime } from "./runtime/runtime.js";
 const $ = (s) => document.querySelector(s);
 let draft = null, lastQuote = null, order = null, version = 0;
 let history = []; // every draft version, for before/after compare
-const DEFAULTS = { template: "classic", palette: "warm_red", font: "sans", headline_scale: 1 };
+const DEFAULTS = { template: "classic", palette: "ocean_blue", font: "sans", headline_scale: 1 };
 
 const page = {
   state: () => ({ draft, quote: lastQuote, order, version,
@@ -167,7 +167,10 @@ function say(who, text) {
 }
 let runtime = null;
 async function boot() {
-  render(); renderQuote(); renderCompare(); syncControls();
+  draft = { shop_name: "Ah-Mei Noodles", headline: "Opening week: first bowl half price!",
+    subline: "Hand-pulled noodles, made fresh daily", details: "12 Market Street · Open 9am–9pm", ...DEFAULTS };
+  commit();
+  renderQuote(); renderCompare();
   chips($("#templates"), TEMPLATES, () => draft?.template, (k) => draft.template = k);
   chips($("#palettes"), PALETTES, () => draft?.palette, (k) => draft.palette = k);
   chips($("#fonts"), FONTS, () => draft?.font, (k) => draft.font = k);

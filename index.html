@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flyer Studio — an open agentic website for small shops</title>
 <meta name="description" content="Describe your small shop in plain words. An agent drafts your flyer with live preview, templates, palettes and fonts, quotes printing item by item, and hands the job to a partner print shop agent.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261222b">
 <link rel="agent-manifest" href="agent-manifest.json"></head>
 <body>
 <header><h1>🖨️ Flyer Studio</h1>
@@ -22,10 +22,10 @@ Built for the Open Agentic Web Challenge.</p></header>
   <div class="ctl"><span>Headline size</span>
     <input id="scale" type="range" min="0.7" max="1.6" step="0.05" value="1" aria-label="Headline size"></div>
   <div class="fields">
-    <label>Shop name <input id="f-shop" placeholder="e.g. Ah-Mei Noodles"></label>
-    <label>Headline <input id="f-headline" placeholder="e.g. Opening week: first bowl half price!"></label>
-    <label>Subline <input id="f-subline" placeholder="e.g. Hand-pulled noodles, made fresh daily"></label>
-    <label>Details <input id="f-details" placeholder="e.g. 12 Market Street · Open 9am–9pm"></label>
+    <label>Shop name <input type="text" id="f-shop" placeholder="e.g. Ah-Mei Noodles"></label>
+    <label>Headline <input type="text" id="f-headline" placeholder="e.g. Opening week: first bowl half price!"></label>
+    <label>Subline <input type="text" id="f-subline" placeholder="e.g. Hand-pulled noodles, made fresh daily"></label>
+    <label>Details <input type="text" id="f-details" placeholder="e.g. 12 Market Street · Open 9am–9pm"></label>
   </div>
   <p class="hint">Typing updates the preview instantly — the same state your agent reads and revises.</p>
 </div>
@@ -69,5 +69,5 @@ Your key stays in this tab and is sent only to the provider you choose.</p>
 <a href="print-partner/agent-manifest.json">partner print shop</a> ·
 <a href="checker.html">conformance checker tool</a> (free for other entrants).
 Demo orders only — no payment is taken and nothing is really printed.</p></footer>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=20261222b"></script>
 </body></html>
